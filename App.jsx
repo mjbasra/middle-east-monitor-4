@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { Analytics } from "@vercel/analytics/react";
 
 const RSS_FEEDS = [
   { url: "https://www.aljazeera.com/xml/rss/all.xml", source: "Al Jazeera", credibility: "high" },
@@ -204,5 +205,6 @@ export default function App(){
       <p style={{fontSize:9,marginTop:6,color:dark?"#2c2c2e":"#d1d1d6"}}>Middle East Monitor © 2026 — v3.0</p>
     </footer>
     {showBrief&&<Brief dark={dark} lang={lang} t={t} countryId={country} articles={articles} onClose={()=>setShowBrief(false)}/>}
+    <Analytics />
   </div>);
 }
